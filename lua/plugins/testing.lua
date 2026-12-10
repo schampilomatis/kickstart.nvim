@@ -11,7 +11,7 @@ return {
     local neotest_client
     require('neotest').setup {
 
-      adapters = { require 'neotest-python' { runner = 'pytest' } },
+      adapters = { require 'neotest-python' { runner = 'pytest', dap = { justMyCode = false } } },
       consumers = {
         _capture_client = function(client)
           neotest_client = client

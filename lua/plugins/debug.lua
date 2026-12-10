@@ -119,6 +119,12 @@ return {
 
       require('dap-python').setup 'python'
 
+      -- debugpy defaults justMyCode to true, which refuses to step into
+      -- stdlib and site-packages frames. Opt in to stepping everywhere.
+      for _, config in ipairs(dap.configurations.python or {}) do
+        config.justMyCode = false
+      end
+
       local project_dap_config = vim.fs.joinpath(vim.fn.getcwd(), '.nvim', 'lua', 'dap_config.lua')
       if vim.fn.filereadable(project_dap_config) == 1 then
         dofile(project_dap_config)

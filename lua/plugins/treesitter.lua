@@ -39,6 +39,7 @@ return {
       'vim',
       'vimdoc',
       'yaml',
+      'slang',
     }
 
     -- The `main` branch doesn't auto-enable features. Start highlighting/indent
